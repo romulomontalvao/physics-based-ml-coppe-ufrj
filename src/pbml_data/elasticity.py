@@ -21,10 +21,10 @@ permeability.
 
 The operator we want the network to learn is
 
-    E(x, y)  ->  w(x, y)      (stiffness field -> out-of-plane displacement).
+    E(x, y)  ->  w(x, y)      (Young's modulus field -> out-of-plane displacement).
 
 Intuitively: a clamped, heterogeneous shear layer is loaded by a fixed body
-force; stiff regions deflect less. Input = stiffness field, output = deflection.
+force; stiff regions deflect less. Input = Young's modulus field, output = deflection.
 
 Solver
 ------
@@ -82,7 +82,7 @@ class ElasticityConfig:
 
 
 def make_material_field(cfg: ElasticityConfig, rng: np.random.Generator) -> np.ndarray:
-    """Draw one stiffness field ``E(x, y)`` (smooth log-normal or discontinuous)."""
+    """Draw one Young's modulus field ``E(x, y)`` (smooth log-normal or discontinuous)."""
     if cfg.field_kind == "binary":
         return binary_field(cfg.nx, cfg.ny, cfg.length_scale_x, cfg.length_scale_y,
                             cfg.e_lo, cfg.e_hi, rng)
@@ -136,7 +136,7 @@ def solve_elasticity(
     cfg: ElasticityConfig | None = None,
     body_force_field: np.ndarray | None = None,
 ) -> np.ndarray:
-    """Solve the anti-plane shear problem for one stiffness field.
+    """Solve the anti-plane shear problem for one Young's modulus field.
 
     Parameters
     ----------

@@ -12,7 +12,7 @@ In both cases the network must learn a map from a whole *input field* to a whole
 
 | Problem | Input | Output | Type |
 |---|---|---|---|
-| **Elasticity** (anti-plane shear) | stiffness field $E(x,y)$ | displacement field $w(x,y)$ | steady, 2D |
+| **Elasticity** (anti-plane shear) | Young's modulus field $E(x,y)$ | displacement field $w(x,y)$ | steady, 2D |
 | **CFD** (viscous Burgers) | initial velocity $\mathbf{u}_0(x,y)=(u_0,v_0)$ | velocity $\mathbf{u}(x,y,T)=(u,v)$ | 2D + time |
 
 The elasticity problem solves $\nabla\cdot(\mu\,\nabla w) + f = 0$ with
@@ -78,7 +78,7 @@ Elasticity-only flags:
 | flag | meaning | default |
 |---|---|---|
 | `--field binary` | discontinuous two-phase material (the default; `--field lognormal` for smooth) | `binary` |
-| `--e-lo`, `--e-hi` | the two stiffnesses for `binary` | `0.5`, `5.0` |
+| `--e-lo`, `--e-hi` | the two Young's modulus values for `binary` | `0.5`, `5.0` |
 | `--e-std` | contrast of the smooth field | `0.3` |
 | `--nu` | Poisson ratio | `0.3` |
 | `--n-iter` | solver iterations | `500` |
@@ -227,7 +227,7 @@ x_grid, y_grid = jnp.meshgrid(x, y)   # both (ny, nx)
 
 Here are two examples of each mapping.
 
-**Elasticity** — input stiffness `E(x,y)` on the left, output displacement
+**Elasticity** — input Young's modulus `E(x,y)` on the left, output displacement
 `w(x,y)` on the right:
 
 ![Elasticity pairs](../figures/tutorial_elasticity_pairs.png)

@@ -28,7 +28,7 @@ def generate_elasticity_dataset(
 
     Returns ``(data, meta)`` where ``data`` maps
 
-    - ``"q"`` -> ``E(x, y)`` (stiffness field), shape ``(n_samples, ny, nx)``
+    - ``"q"`` -> ``E(x, y)`` (Young's modulus field), shape ``(n_samples, ny, nx)``
     - ``"u"`` -> ``w(x, y)`` (displacement),    shape ``(n_samples, ny, nx)``
     - ``"x"`` -> grid coordinates,              shape ``(nx,)``
     - ``"y"`` -> grid coordinates,              shape ``(ny,)``

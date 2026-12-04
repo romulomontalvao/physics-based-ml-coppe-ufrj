@@ -93,7 +93,7 @@ where `w(x, y)` is the out-of-plane displacement and
 modulus field and `nu` the (constant) Poisson ratio. `f` is a fixed body force.
 The operator to learn is `E(x, y) -> w(x, y)`.
 
-**Input field** — the stiffness `E(x, y)` can be generated in two ways (choose
+**Input field** — the Young's modulus `E(x, y)` can be generated in two ways (choose
 with `field_kind` / `--field`):
 
 - **`binary`** (the *default*): a discontinuous two-phase composite — `E` takes
@@ -123,7 +123,7 @@ length is set with `length_scale_x` / `length_scale_y`.
 
 ### Example input/output pairs
 
-**Elasticity** — stiffness `E(x, y)` (left) and displacement `w(x, y)` (right), two samples:
+**Elasticity** — Young's modulus `E(x, y)` (left) and displacement `w(x, y)` (right), two samples:
 
 ![Elasticity: E(x,y) -> w(x,y)](figures/tutorial_elasticity_pairs.png)
 
@@ -138,7 +138,7 @@ length is set with `length_scale_x` / `length_scale_y`.
 Each `.npz` file contains:
 
 - `q` — the input field(s):
-  - elasticity: `(N, ny, nx)` (the stiffness field)
+  - elasticity: `(N, ny, nx)` (the Young's modulus field)
   - burgers: `(N, ny, nx, 2)` (two velocity components on the last axis)
 - `u` — the output field(s), same shape as `q`
 - `x`, `y` — the 1-D grid coordinates (length `nx`, `ny`)
