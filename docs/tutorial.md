@@ -31,7 +31,10 @@ each random input to produce the ground-truth output.
 
 # 1. Install
 
-You need [uv](https://docs.astral.sh/uv/). Then, from the project folder:
+You need [uv](https://docs.astral.sh/uv/). Install it with
+`curl -LsSf https://astral.sh/uv/install.sh | sh` (macOS/Linux) or
+`brew install uv` — see <https://docs.astral.sh/uv/getting-started/installation/>
+for other options. Then, from the project folder:
 
 ```bash
 uv sync

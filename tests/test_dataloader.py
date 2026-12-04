@@ -1,6 +1,7 @@
 """Tests for dataset generation, saving and the JAX dataloader."""
 
 import json
+import os
 
 import jax.numpy as jnp
 import numpy as np
@@ -119,6 +120,15 @@ def test_meta_is_json_roundtrippable(elasticity_file):
     with np.load(path, allow_pickle=False) as npz:
         meta = json.loads(str(npz["meta"][()]))
     assert meta["problem"] == "elasticity"
+
+
+def test_save_dataset_creates_parent_directory(tmp_path):
+    """`--out data/...` must work even when the directory does not exist yet."""
+    cfg = ElasticityConfig(nx=8, ny=8)
+    data, meta = generate_elasticity_dataset(2, cfg, verbose=False)
+    out = str(tmp_path / "nested" / "dir" / "elasticity.npz")
+    save_dataset(out, data, meta)   # nested/dir does not exist beforehand
+    assert os.path.exists(out)
 
 
 def test_interp_axis_convention():

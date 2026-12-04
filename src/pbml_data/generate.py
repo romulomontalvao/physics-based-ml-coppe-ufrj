@@ -9,6 +9,7 @@ generation and model training are cleanly separated.
 from __future__ import annotations
 
 import json
+import os
 
 import numpy as np
 
@@ -111,8 +112,11 @@ def save_dataset(
 
     Fields are stored in ``dtype`` (default float32, the convention used by JAX
     and by the course notebooks) to keep files small. The configuration is kept
-    as a JSON string under the ``"meta"`` key.
+    as a JSON string under the ``"meta"`` key. The parent directory of ``path``
+    is created if it does not exist.
     """
+    parent = os.path.dirname(os.path.abspath(path))
+    os.makedirs(parent, exist_ok=True)
     arrays = {k: np.asarray(v, dtype=dtype) for k, v in data.items()}
     arrays["meta"] = np.asarray(json.dumps(meta, sort_keys=True))
     np.savez_compressed(path, **arrays)

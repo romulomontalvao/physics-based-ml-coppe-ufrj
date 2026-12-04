@@ -19,6 +19,22 @@ It is managed with [`uv`](https://docs.astral.sh/uv/) and uses
 
 ## Quick start
 
+You need [`uv`](https://docs.astral.sh/uv/), the Python package and project
+manager. Install it with one of:
+
+```bash
+# macOS / Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# or via Homebrew
+brew install uv
+```
+
+See <https://docs.astral.sh/uv/getting-started/installation/> for other options
+(Windows, pip, etc.).
+
+Then, from the project folder:
+
 ```bash
 # 1. Install dependencies (uv picks up the pinned Python automatically)
 uv sync
