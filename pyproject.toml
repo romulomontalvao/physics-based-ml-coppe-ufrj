@@ -1,0 +1,30 @@
+[project]
+name = "pbml-data"
+version = "0.1.0"
+description = "Parametric PDE data generators for the Physics-based ML course (2D elasticity + 2D Burgers)."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "numpy>=1.24",
+    "devito>=4.8",
+    "jax>=0.4.23",
+]
+
+[project.scripts]
+pbml-generate = "pbml_data.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "matplotlib>=3.7",
+    "scienceplots>=2.2.2",
+    "flax>=0.10.7",
+    "optax>=0.2.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pbml_data"]
