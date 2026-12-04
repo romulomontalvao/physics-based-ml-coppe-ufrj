@@ -10,6 +10,9 @@ dist/
 data/
 *.npz
 
+# Assignment documents (posted on Google Classroom, not tracked in git)
+assignments/
+
 # Test / tooling caches
 .pytest_cache/
 .mypy_cache/
