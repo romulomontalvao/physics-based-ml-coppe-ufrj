@@ -121,6 +121,16 @@ at time `T`" for all samples. The operator to learn is
 fields (one channel per velocity component). The initial-condition correlation
 length is set with `length_scale_x` / `length_scale_y`.
 
+### Example input/output pairs
+
+**Elasticity** — stiffness `E(x, y)` (left) and displacement `w(x, y)` (right), two samples:
+
+![Elasticity: E(x,y) -> w(x,y)](figures/tutorial_elasticity_pairs.png)
+
+**Burgers** — initial velocity `(u0, v0)` (left two) and the velocity at time `T` (right two), two samples:
+
+![Burgers: (u0,v0) -> (u,v)(T)](figures/tutorial_burgers_pairs.png)
+
 ---
 
 ## Data format
